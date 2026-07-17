@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=no"
+    />
+    <title>Bubble Pop 3D</title>
+    <script type="module" crossorigin src="./assets/index-BzpK7Exw.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CQV9_6gP.css">
+  </head>
+  <body>
+    <div id="canvas-container"></div>
+    <div id="level-switcher">
+      <button class="level-btn active" data-level="heart">Heart</button>
+      <button class="level-btn" data-level="sphere">Sphere</button>
+      <button class="level-btn" data-level="frozen_test">Frozen</button>
+      <button
+        class="level-btn"
+        data-level="deadlock_test"
+        style="font-size:9px;letter-spacing:1px;"
+      >
+        Deadlock
+      </button>
+    </div>
+    <div id="loading-overlay">
+      <div id="loading-title">Loading Level</div>
+      <div id="loading-bar-track"><div id="loading-bar-fill"></div></div>
+      <div id="loading-stage">Initialising</div>
+    </div>
+    <div id="hud-score-pill">
+      <div id="hud-score-label">Score</div>
+      <div id="hud-score-value">0</div>
+    </div>
+    <div id="hud-moves-pill">
+      <div id="hud-moves-label">Moves</div>
+      <div id="hud-moves-value">0 / --</div>
+    </div>
+    <button id="obj-toggle">Objectives</button>
+    <button id="shuffle-btn">&#x21BA; Shuffle</button>
+
+    <div id="deadlock-modal">
+      <div id="deadlock-card">
+        <div id="deadlock-icon">&#x1F500;</div>
+        <div id="deadlock-title">No moves available</div>
+        <div id="deadlock-sub">
+          No colour groups large enough to pop.<br />Shuffle to mix things up?
+        </div>
+        <button id="deadlock-shuffle-btn">&#x21BA; Shuffle Now</button>
+        <button id="deadlock-cancel-btn">Keep thinking...</button>
+      </div>
+    </div>
+    <div id="obj-scrim"></div>
+    <div id="obj-panel">
+      <div id="obj-panel-inner">
+        <button id="obj-panel-close">&times;</button>
+        <div class="obj-panel-title">Objectives</div>
+        <div id="obj-rows"></div>
+      </div>
+    </div>
+    <div id="ui-hint">Hold to Preview &bull; Tap to Pop &bull; Drag to Orbit</div>
+    <button id="reset-btn">Reset Level</button>
+    <div id="dev-scrim"></div>
+    <button id="dev-toggle">DEV</button>
+    <div id="dev-overlay" class="collapsed">
+      <div id="dev-tabs">
+        <button class="dev-tab active" data-tab="arch">Arch</button>
+        <button class="dev-tab" data-tab="level">Level</button>
+        <button class="dev-tab" data-tab="designer">Config</button>
+        <button class="dev-tab" data-tab="log">Log</button>
+        <button id="dev-close">&times;</button>
+      </div>
+      <div id="dev-panels">
+        <div class="dev-panel active" id="tab-arch">
+          <div class="panel-title">Architecture</div>
+          <div class="module">
+            <div class="module-dot" style="background:#60a5fa"></div>
+            <span class="module-name">Build</span>
+            <span class="module-status" id="build-version-value">--</span>
+          </div>
+          <div class="module">
+            <div class="module-dot" style="background:#4ade80"></div>
+            <span class="module-name">EventBus</span>
+            <span class="module-status status-live">live</span>
+          </div>
+          <div class="module">
+            <div class="module-dot" style="background:#4ade80"></div>
+            <span class="module-name">BalloonFSM + payload</span>
+            <span class="module-status status-live">live</span>
+          </div>
+          <div class="module">
+            <div class="module-dot" style="background:#4ade80"></div>
+            <span class="module-name">InputSystem</span>
+            <span class="module-status status-live">live</span>
+          </div>
+          <div class="module">
+            <div class="module-dot" style="background:#4ade80"></div>
+            <span class="module-name">VoxelSampler</span>
+            <span class="module-status status-live">live</span>
+          </div>
+          <div class="module">
+            <div class="module-dot" style="background:#4ade80"></div>
+            <span class="module-name">LevelLoader</span>
+            <span class="module-status status-live">live</span>
+          </div>
+          <div class="module">
+            <div class="module-dot" style="background:#4ade80"></div>
+            <span class="module-name">ChainSystem</span>
+            <span class="module-status status-live">live</span>
+          </div>
+          <div class="module">
+            <div class="module-dot" style="background:#4ade80"></div>
+            <span class="module-name">ScoreSystem</span>
+            <span class="module-status status-live">live</span>
+          </div>
+          <div class="module">
+            <div class="module-dot" style="background:#4ade80"></div>
+            <span class="module-name">ObjectiveSystem</span>
+            <span class="module-status status-live">live</span>
+          </div>
+          <div class="module">
+            <div class="module-dot" style="background:#4ade80"></div>
+            <span class="module-name">DesignerPanel</span>
+            <span class="module-status status-live">live</span>
+          </div>
+          <div class="module">
+            <div class="module-dot" style="background:#4ade80"></div>
+            <span class="module-name">GravitySystem</span>
+            <span class="module-status status-live">live</span>
+          </div>
+          <div class="module">
+            <div class="module-dot" style="background:#4ade80"></div>
+            <span class="module-name">DeadlockDetector</span>
+            <span class="module-status status-live">live</span>
+          </div>
+          <div class="module">
+            <div class="module-dot" style="background:#4ade80"></div>
+            <span class="module-name">ShuffleSystem</span>
+            <span class="module-status status-live">live</span>
+          </div>
+          <div class="module">
+            <div class="module-dot" style="background:rgba(255,255,255,0.15)"></div>
+            <span class="module-name">LevelEditor</span>
+            <span class="module-status status-todo">todo</span>
+          </div>
+        </div>
+        <div class="dev-panel" id="tab-level">
+          <div class="panel-title">
+            Progress <span id="level-name-display"></span>
+          </div>
+          <div id="progress-track"><div id="progress-fill"></div></div>
+          <div id="progress-count">-- / --</div>
+        </div>
+        <div class="dev-panel" id="tab-designer"></div>
+        <div class="dev-panel" id="tab-log">
+          <div
+            style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;"
+          >
+            <div class="panel-title" style="margin:0;">Event Bus</div>
+            <div style="display:flex;gap:5px;">
+              <button
+                id="log-clear-btn"
+                style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:5px;color:rgba(255,255,255,0.4);font-family:inherit;font-size:9px;padding:3px 7px;cursor:pointer;letter-spacing:1px;text-transform:uppercase;"
+              >
+                Clear
+              </button>
+              <button
+                id="log-copy-btn"
+                style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:5px;color:rgba(255,255,255,0.4);font-family:inherit;font-size:9px;padding:3px 7px;cursor:pointer;letter-spacing:1px;text-transform:uppercase;"
+              >
+                Copy
+              </button>
+            </div>
+          </div>
+          <div id="log-entries"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="collect-backdrop"></div>
+    <div id="collect-panel">
+      <div id="collect-gem-wrap">
+        <div id="collect-sunburst"></div>
+        <canvas id="collect-gem-canvas"></canvas>
+      </div>
+      <div id="collect-msg"></div>
+      <button id="collect-btn">&#10003; Awesome!</button>
+    </div>
+    <div id="collect-fly-gem"></div>
+
+    <div id="completion-overlay">
+      <div id="completion-card">
+        <div id="completion-title">Level Complete</div>
+        <div id="completion-big">&#10084;</div>
+        <div id="completion-sub">All objectives met!</div>
+        <button id="completion-btn">Play Again</button>
+      </div>
+    </div>
+    <div id="loss-overlay">
+      <div id="loss-card">
+        <div
+          style="font-size:11px;letter-spacing:5px;text-transform:uppercase;color:rgba(0,0,0,0.35);margin-bottom:12px;"
+        >
+          Level Failed
+        </div>
+        <div style="font-size:48px;line-height:1;margin-bottom:8px;">:(</div>
+        <div
+          id="loss-reason"
+          style="font-size:13px;color:rgba(0,0,0,0.4);margin-bottom:28px;"
+        >
+          Out of moves
+        </div>
+        <button
+          id="retry-btn"
+          style="padding:13px 32px;background:#111;color:#fff;border:none;border-radius:30px;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;"
+        >
+          Try Again
+        </button>
+      </div>
+    </div>
+
+  </body>
+</html>
